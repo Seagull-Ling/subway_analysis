@@ -129,16 +129,13 @@ def create_map_view(df, selected_city=None, selected_line=None, map_type='2D'):
         zoom = 4
     
     if map_type == '2D':
-        tiles = 'OpenStreetMap'
+        m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom, tiles='OpenStreetMap')
     else:
-        tiles = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-        attr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
-        m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom, tiles=tiles, attr=attr)
+        satellite_tiles = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+        satellite_attr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+        m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom, tiles=satellite_tiles, attr=satellite_attr)
         folium.TileLayer('OpenStreetMap', name='2D地图').add_to(m)
         folium.LayerControl().add_to(m)
-        return m
-    
-    m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom, tiles=tiles)
     
     if selected_city and selected_line:
         city_df = df[(df['city'] == selected_city) & (df['line'] == selected_line)]
